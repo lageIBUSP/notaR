@@ -20,7 +20,14 @@ jobs:
         run: sudo chmod -R 777 storage bootstrap/cache
 
       - name: Prepare environment
-        run: cp .env.cypress .env
+        run: |
+          echo "Runner UID: $(id -u)"
+          echo "Runner GID: $(id -g)"
+
+          sed -i "s/^WWWUSER=.*/WWWUSER=$(id -u)/" .env.cypress
+          sed -i "s/^WWWGROUP=.*/WWWGROUP=$(id -g)/" .env.cypress
+
+          cp .env.cypress .env
 
       - name: Build containers
         run: docker compose build
@@ -29,7 +36,7 @@ jobs:
         run: docker compose up -d --wait app mysql r
 
       - name: Initialize application
-        run: docker compose exec -T app bash docker-deploy.sh
+        run: docker compose exec -T --user sail app bash docker-deploy.sh
 
       - name: Run Cypress
         run: docker compose run --rm -T cypress
