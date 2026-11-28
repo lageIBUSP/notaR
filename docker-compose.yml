@@ -11,6 +11,7 @@ services:
             - '8000:${APP_PORT:-80}'
         environment:
             WWWUSER: '${WWWUSER}'
+            APP_ENV: '{$APP_ENV}'
             LARAVEL_SAIL: 1
         volumes:
             - '.:/var/www/html'
@@ -19,6 +20,12 @@ services:
             - sail
         depends_on:
             - mysql
+        healthcheck:
+            test: ["CMD", "php", "-r", "exit(@fsockopen('127.0.0.1', 80) ? 0 : 1);"]
+            interval: 5s
+            timeout: 3s
+            retries: 12
+            start_period: 240s
     mysql:
         image: 'mysql:8.0'
         expose:
@@ -33,6 +40,14 @@ services:
             - 'sailmysql:/var/lib/mysql'
         networks:
             - sail
+        healthcheck:
+            test:
+                - CMD-SHELL
+                - 'mysql -u"$$MYSQL_USER" -p"$$MYSQL_PASSWORD" "$$MYSQL_DATABASE" -e "SELECT 1"'
+            interval: 5s
+            timeout: 5s
+            retries: 20
+            start_period: 30s
     r:
         build:
             context: ./docker/R/
@@ -45,6 +60,21 @@ services:
         volumes:
             - './storage/app/public/arquivos:/arquivos'
             - './storage/app/temp:/temp'
+    cypress:
+        image: cypress/included:13.7.1
+        profiles:
+            - test
+        working_dir: /e2e
+        volumes:
+            - '.:/e2e'
+        environment:
+            CYPRESS_baseUrl: http://app:80
+        networks:
+            - sail
+        depends_on:
+            - app
+            - r
+            - mysql
 networks:
     sail:
         driver: bridge

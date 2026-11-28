@@ -195,6 +195,25 @@
       "HEAD"
     ]
   },
+  "topico.sort": {
+    "name": "topico.sort",
+    "domain": null,
+    "action": "App\\Http\\Controllers\\TopicoController@sort",
+    "uri": "topico/sort",
+    "method": [
+      "GET",
+      "HEAD"
+    ]
+  },
+  "topico.order": {
+    "name": "topico.order",
+    "domain": null,
+    "action": "App\\Http\\Controllers\\TopicoController@order",
+    "uri": "topico/sort",
+    "method": [
+      "PUT"
+    ]
+  },
   "user.index": {
     "name": "user.index",
     "domain": null,
@@ -327,6 +346,142 @@
     "domain": null,
     "action": "App\\Http\\Controllers\\TurmaController@destroy",
     "uri": "turma/{turma}",
+    "method": [
+      "DELETE"
+    ]
+  },
+  "curso.index": {
+    "name": "curso.index",
+    "domain": null,
+    "action": "App\\Http\\Controllers\\CursoController@index",
+    "uri": "curso",
+    "method": [
+      "GET",
+      "HEAD"
+    ]
+  },
+  "curso.create": {
+    "name": "curso.create",
+    "domain": null,
+    "action": "App\\Http\\Controllers\\CursoController@create",
+    "uri": "curso/create",
+    "method": [
+      "GET",
+      "HEAD"
+    ]
+  },
+  "curso.store": {
+    "name": "curso.store",
+    "domain": null,
+    "action": "App\\Http\\Controllers\\CursoController@store",
+    "uri": "curso",
+    "method": [
+      "POST"
+    ]
+  },
+  "curso.show": {
+    "name": "curso.show",
+    "domain": null,
+    "action": "App\\Http\\Controllers\\CursoController@show",
+    "uri": "curso/{curso}",
+    "method": [
+      "GET",
+      "HEAD"
+    ]
+  },
+  "curso.edit": {
+    "name": "curso.edit",
+    "domain": null,
+    "action": "App\\Http\\Controllers\\CursoController@edit",
+    "uri": "curso/{curso}/edit",
+    "method": [
+      "GET",
+      "HEAD"
+    ]
+  },
+  "curso.update": {
+    "name": "curso.update",
+    "domain": null,
+    "action": "App\\Http\\Controllers\\CursoController@update",
+    "uri": "curso/{curso}",
+    "method": [
+      "PUT",
+      "PATCH"
+    ]
+  },
+  "curso.destroy": {
+    "name": "curso.destroy",
+    "domain": null,
+    "action": "App\\Http\\Controllers\\CursoController@destroy",
+    "uri": "curso/{curso}",
+    "method": [
+      "DELETE"
+    ]
+  },
+  "topico.index": {
+    "name": "topico.index",
+    "domain": null,
+    "action": "App\\Http\\Controllers\\TopicoController@index",
+    "uri": "topico",
+    "method": [
+      "GET",
+      "HEAD"
+    ]
+  },
+  "topico.create": {
+    "name": "topico.create",
+    "domain": null,
+    "action": "App\\Http\\Controllers\\TopicoController@create",
+    "uri": "topico/create",
+    "method": [
+      "GET",
+      "HEAD"
+    ]
+  },
+  "topico.store": {
+    "name": "topico.store",
+    "domain": null,
+    "action": "App\\Http\\Controllers\\TopicoController@store",
+    "uri": "topico",
+    "method": [
+      "POST"
+    ]
+  },
+  "topico.show": {
+    "name": "topico.show",
+    "domain": null,
+    "action": "App\\Http\\Controllers\\TopicoController@show",
+    "uri": "topico/{topico}",
+    "method": [
+      "GET",
+      "HEAD"
+    ]
+  },
+  "topico.edit": {
+    "name": "topico.edit",
+    "domain": null,
+    "action": "App\\Http\\Controllers\\TopicoController@edit",
+    "uri": "topico/{topico}/edit",
+    "method": [
+      "GET",
+      "HEAD"
+    ]
+  },
+  "topico.update": {
+    "name": "topico.update",
+    "domain": null,
+    "action": "App\\Http\\Controllers\\TopicoController@update",
+    "uri": "topico/{topico}",
+    "method": [
+      "PUT",
+      "PATCH"
+    ]
+  },
+  "topico.destroy": {
+    "name": "topico.destroy",
+    "domain": null,
+    "action": "App\\Http\\Controllers\\TopicoController@destroy",
+    "uri": "topico/{topico}",
     "method": [
       "DELETE"
     ]

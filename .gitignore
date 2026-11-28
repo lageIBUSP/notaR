@@ -12,3 +12,7 @@ Homestead.yaml
 npm-debug.log
 yarn-error.log
 bak.sql
+# Cypress generated artifacts
+/tests/cypress/screenshots/
+/tests/cypress/videos/
+/tests/cypress/downloads/
