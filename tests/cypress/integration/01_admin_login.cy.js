@@ -3,13 +3,9 @@ describe('Login test', () => {
   const password = 'novasenha'
 
   before(() => {
-    const artisan = './vendor/bin/sail artisan'
-    // reset and seed the database prior to every test
-    // seed a user in the DB that we can control from our tests
-    cy.exec(`${artisan} migrate:fresh`)
-    cy.exec(`${artisan} migrate:admin ${password}`)
-    cy.exec(`${artisan} db:seed`)
-
+    cy.refreshDatabase()
+    cy.artisan('migrate:admin', { password })
+    cy.seed()
   })
 
   it('Log in via login form', function () {

@@ -3,3 +3,7 @@
 *.scss linguist-vendored
 *.js linguist-vendored
 CHANGELOG.md export-ignore
+*.sh text eol=lf
+*.R text eol=lf
+**/Dockerfile text eol=lf
+docker/php/start-container text eol=lf

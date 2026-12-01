@@ -1,28 +1,58 @@
 name: Cypress
 
 on:
+  workflow_dispatch:
   pull_request:
-    branches: [ "main" ]
+    branches: [main]
 
 jobs:
   laravel-tests:
     permissions:
-      contents: write
+      contents: read
+
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
-    - uses: actions/checkout@v4
-    - name: Set permissions
-      run: sudo chmod -R 777 storage bootstrap/cache
-    - name: Copy .env
-      run: php -r "file_exists('.env') || copy('.env.cypress', '.env');"
-    - name: Install
-      run: ./deploy.sh
-    - name: Create Database
-      run: vendor/bin/sail artisan migrate
-    - name: Create admin user
-      run: vendor/bin/sail artisan migrate:admin novasenha
-    - name: Cypress run
-      uses: cypress-io/github-action@v6
-      with:
-        config-file: cypress.config.js
+      - uses: actions/checkout@v4
+
+      - name: Set permissions
+        run: sudo chmod -R 777 storage bootstrap/cache
+
+      - name: Prepare environment
+        run: |
+          echo "Runner UID: $(id -u)"
+          echo "Runner GID: $(id -g)"
+
+          sed -i "s/^WWWUSER=.*/WWWUSER=$(id -u)/" .env.cypress
+          sed -i "s/^WWWGROUP=.*/WWWGROUP=$(id -g)/" .env.cypress
+
+          cp .env.cypress .env
+
+      - name: Build containers
+        run: docker compose build
+
+      - name: Start services
+        run: docker compose up -d --wait app mysql r
+
+      - name: Initialize application
+        run: docker compose exec -T --user sail app bash docker-deploy.sh
+
+      - name: Run Cypress
+        run: docker compose run --rm -T cypress
+
+      - name: Collect container logs
+        if: failure()
+        run: docker compose logs --no-color
+
+      - name: Upload Cypress screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-screenshots
+          path: tests/cypress/screenshots/
+          if-no-files-found: ignore
+
+      - name: Stop services
+        if: always()
+        run: docker compose down -v --remove-orphans

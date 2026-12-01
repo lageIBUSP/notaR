@@ -22,5 +22,19 @@ if [ $# -gt 0 ]; then
         exec gosu $WWWUSER "$@"
     fi
 else
+    echo "Installing Composer dependencies..."
+
+    COMPOSER_ARGS=(--no-interaction --prefer-dist)
+
+    if [ "$APP_ENV" = "production" ]; then
+        COMPOSER_ARGS+=(--no-dev --optimize-autoloader)
+    fi
+
+    if ! gosu "$SUPERVISOR_PHP_USER" composer install "${COMPOSER_ARGS[@]}"; then
+        echo "ERROR: Composer dependency installation failed." >&2
+        exit 1
+    fi
+
+    echo "Starting application..."
     exec /usr/bin/supervisord -c /etc/supervisor/conf.d/supervisord.conf
 fi

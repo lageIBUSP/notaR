@@ -9,12 +9,8 @@ describe('Cria, resolve e corrige exercício', () => {
   const [cond2, dica2] = ['x == 3', 'x tem que ser a soma de x e y']
 
   before(() => {
-    const artisan = './vendor/bin/sail artisan'
-    // reset and seed the database prior to every test
-    // seed a user in the DB that we can control from our tests
-    cy.exec(`${artisan} migrate:fresh`)
-    cy.exec(`${artisan} migrate:admin ${password}`)
-
+    cy.refreshDatabase()
+    cy.artisan('migrate:admin', { password })
   })
 
   it('Cria exercício', function () {
